@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandu grigliati (6 pz) — Mani Mangi</title><meta name="theme-color" content="#f97316">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/data.js"></script>
+<script defer src="js/cart.js"></script>
+<script defer src="js/ui.js"></script>
+</head><body>
+<header id="app-header" class="sticky"></header>
+
+<section class="section">
+  <div class="container">
+    <a class="small" href="menu.html">← Torna al menù</a>
+    <div class="card">
+      <div class="media">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1589927986089-35812388d1f4?q=80&w=1200&auto=format&fit=crop" alt="Mandu grigliati (6 pz)">
+        <span class="price-tag">€ 6.00</span>
+      </div>
+      <div class="body">
+        <h1>Mandu grigliati (6 pz)</h1>
+        <p class="small">Ravioli coreani grigliati.</p>
+        <div class="controls">
+          <div class="qty-wrap"><button class="qty-btn" id="dec">−</button><input class="qty" id="qty" type="number" min="1" value="1"><button class="qty-btn" id="inc">+</button></div>
+          <button class="btn primary" id="add">Aggiungi al carrello</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var id = "mandu";
+  document.getElementById("inc").onclick = function(){ var v=parseInt(document.getElementById("qty").value||"1",10); document.getElementById("qty").value = Math.max(1, v+1); };
+  document.getElementById("dec").onclick = function(){ var v=parseInt(document.getElementById("qty").value||"1",10); document.getElementById("qty").value = Math.max(1, v-1); };
+  document.getElementById("add").onclick = function() {
+    var q = Math.max(1, parseInt(document.getElementById("qty").value||"1",10));
+    addToCart(id, q);
+    alert("Aggiunto al carrello!");
+  };
+});
+</script>
+
+<footer id="app-footer" class="footer"></footer>
+</body></html>
